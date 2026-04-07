@@ -25,6 +25,19 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping(value = "/api/users", produces = MediaType.APPLICATION_JSON_VALUE)
 public interface UserApi {
     @Operation(
+            summary = "Список пользователей",
+            description = "Возвращает постраничный список пользователей с HATEOAS-ссылками. "
+                    + "Ссылки prev/next позволяют клиенту навигировать по страницам без знания офсетов.",
+            security = @SecurityRequirement(name = RideShareApiContract.SECURITY_SCHEME_BEARER)
+    )
+    @ApiResponse(responseCode = "200", description = "Список пользователей")
+    @GetMapping
+    PagedModel<EntityModel<UserResponse>> getAllUsers(
+            @Parameter(description = "Номер страницы", example = "0") @RequestParam(defaultValue = "0") int page,
+            @Parameter(description = "Размер страницы", example = "20") @RequestParam(defaultValue = "20") int size
+    );
+
+    @Operation(
             summary = "Получить пользователя по ID",
             description = "Возвращает данные пользователя по ID",
             security = @SecurityRequirement(name = RideShareApiContract.SECURITY_SCHEME_BEARER)
@@ -143,7 +156,7 @@ public interface UserApi {
     @Operation(
             summary = "Заявки пользователя (суб-ресурс)",
             description = """
-                    Возвращает постраничный список заявок, созданнхы пользователем (как пассажиром).
+                    Возвращает постраничный список заявок, созданных пользователем (как пассажиром).
                     Это суб-ресурс (концепция REST): /users/{id}/bookings.
                     Эквивалентен GET /bookings?passengerId={id}, но точнее отражает иерархию.
                     """,
@@ -153,7 +166,7 @@ public interface UserApi {
     @ApiResponse(responseCode = "404", description = "Пользователь не найден",
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
     @GetMapping("/{id}/bookings")
-    PagedModel<EntityModel<BookingResponse>> getAllBookings(
+    PagedModel<EntityModel<BookingResponse>> getAllBookingsByUserId(
             @Parameter(description = "ID пользователя", required = true, example = "1") @PathVariable Long id,
             @Parameter(description = "Номер страницы (0...N)", example = "0") @RequestParam(defaultValue = "0") int page,
             @Parameter(description = "Размер страницы", example = "20") @RequestParam(defaultValue = "20") int size);

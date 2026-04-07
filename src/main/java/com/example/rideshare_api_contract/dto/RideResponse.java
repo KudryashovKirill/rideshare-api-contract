@@ -26,8 +26,8 @@ public class RideResponse extends RepresentationModel<RideResponse> {
     @Schema(description = "Уникальный идентификатор поездки", example = "1")
     private final Long id;
 
-    @Schema(description = "Уникальный идентификатор водителя", example = "1")
-    private final Long driverId;
+    @Schema(description = "Водитель")
+    private final UserResponse driver;
 
     @Schema(description = "Место отправления", example = "Москва")
     private final String departureCity;

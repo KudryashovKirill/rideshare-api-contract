@@ -3,17 +3,15 @@ package com.example.rideshare_api_contract.dto;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.time.LocalDateTime;
+
 /**
  * Запрос для частичного обновления поездки (PATCH, семантика JSON Merge Patch).
- *
+ * <p>
  * Все поля необязательны. Передайте только то, что нужно изменить.
  * Поля, которые не переданы (null), сервис оставляет без изменений.
  */
 @Schema(description = "Частичное обновление поездки. Передайте только те поля, которые нужно изменить.")
 public record PatchRideRequest(
-        @Schema(description = "Уникальный идентификатор водителя", example = "1")
-        Long driverId,
-
         @Schema(description = "Место отправления", example = "Москва")
         String departureCity,
 
@@ -31,6 +29,9 @@ public record PatchRideRequest(
 
         @Schema(description = "Свободное количество мест на момент просмотра объявления", example = "2")
         Integer freeSeats,
+
+        @Schema(description = "Статус поездки", example = "FULL")
+        RideStatus status,
 
         @Schema(description = "Цена поездки", example = "1000")
         Integer price

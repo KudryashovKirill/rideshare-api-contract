@@ -2,6 +2,8 @@ package com.example.rideshare_api_contract.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
 /**
  * DTO для создания или полного обновления бронирования (POST / PUT).
  * Все обязательные поля должны присутствовать.
@@ -24,6 +26,7 @@ public record BookingRequest(
 
         @Schema(description = "Количество бронируемых мест", example = "2", requiredMode = Schema.RequiredMode.REQUIRED)
         @NotNull(message = "Количество бронируемых мест не может быть null")
+        @Positive(message = "Количество забронированных мест не может быть отрицательным")
         Integer requestedSeats
 ) {
 }

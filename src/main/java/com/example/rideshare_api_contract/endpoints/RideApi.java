@@ -1,10 +1,7 @@
 package com.example.rideshare_api_contract.endpoints;
 
 import com.example.rideshare_api_contract.config.RideShareApiContract;
-import com.example.rideshare_api_contract.dto.ErrorResponse;
-import com.example.rideshare_api_contract.dto.RideRequest;
-import com.example.rideshare_api_contract.dto.RideResponse;
-import com.example.rideshare_api_contract.dto.RideStatus;
+import com.example.rideshare_api_contract.dto.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -39,6 +36,14 @@ public interface RideApi {
     @ApiResponse(responseCode = "200", description = "Список поездок")
     @GetMapping
     PagedModel<EntityModel<RideResponse>> getAllRides(
+            @Parameter(description = "Фильтр по ID водителя")
+            @RequestParam(required = false) Long driverId,
+            @Parameter(description = "Фильтр по городу отправления", example = "Москва")
+            @RequestParam(required = false) String departureCity,
+            @Parameter(description = "Фильтр по городу прибытия", example = "Москва")
+            @RequestParam(required = false) String arrivalCity,
+            @Parameter(description = "Фильтра по количеству свободных мест", example = "3")
+            @RequestParam(required = false) Integer freeSeats,
             @Parameter(description = "Номер страницы", example = "0") @RequestParam(defaultValue = "0") int page,
             @Parameter(description = "Размер страницы", example = "20") @RequestParam(defaultValue = "20") int size
     );
@@ -79,7 +84,7 @@ public interface RideApi {
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
     EntityModel<RideResponse> updateRide(
             @Parameter(description = "ID поездки", required = true, example = "1") @PathVariable Long id,
-            @Valid @RequestBody RideRequest request
+            @Valid @RequestBody UpdateRideRequest request
     );
 
     @Operation(
@@ -97,7 +102,7 @@ public interface RideApi {
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
     @PatchMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
     EntityModel<RideResponse> patchRide(@Parameter(description = "ID поездки", required = true, example = "1")
-                                        @PathVariable Long id, @Valid @RequestBody RideRequest request);
+                                        @PathVariable Long id, @Valid @RequestBody PatchRideRequest request);
 
     @Operation(
             summary = "Частичное обновление поездки(только статус) (PATCH)",
@@ -113,7 +118,7 @@ public interface RideApi {
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
     @PatchMapping(value = "/{id}/status")
     EntityModel<RideResponse> patchRideStatus(@Parameter(description = "ID поездки", required = true, example = "1")
-                                        @PathVariable Long id, @RequestParam RideStatus status);
+                                              @PathVariable Long id, @RequestParam RideStatus status);
 
     @Operation(
             summary = "Удалить поездку",

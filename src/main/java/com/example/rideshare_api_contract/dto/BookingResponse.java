@@ -24,11 +24,11 @@ public class BookingResponse extends RepresentationModel<BookingResponse> {
     @Schema(description = "Уникальный идентификатор бронирования", example = "1")
     private final Long id;
 
-    @Schema(description = "Уникальный идентификатор поездки, на которую претендует пользователь", example = "1")
-    private final Long rideId;
+    @Schema(description = "Поездка, на которую претендует пользователь")
+    private final RideResponse rideResponse;
 
-    @Schema(description = "Уникальный идентификатор пользователя, который претендует на поездку", example = "1")
-    private final Long passengerId;
+    @Schema(description = "Пользователь, который претендует на поездку")
+    private final UserResponse passenger;
 
     @Schema(description = "Статус поездки", example = "CONFIRMED")
     private final BookingStatus status;

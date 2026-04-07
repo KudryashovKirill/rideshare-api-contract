@@ -13,16 +13,19 @@ import java.time.LocalDateTime;
  */
 @Schema(description = "Запрос на создание или полное обновление поездки")
 public record RideRequest(
-        @Schema(description = "Уникальный идентификатор водителя", example = "1", requiredMode = Schema.RequiredMode.REQUIRED)
+        @Schema(description = "Уникальный идентификатор водителя", example = "1",
+                requiredMode = Schema.RequiredMode.REQUIRED)
         @NotNull(message = "id водителя не может быть null")
         Long driverId,
 
-        @Schema(description = "Место отправления", example = "Москва", requiredMode = Schema.RequiredMode.REQUIRED)
+        @Schema(description = "Место отправления", example = "Москва",
+                requiredMode = Schema.RequiredMode.REQUIRED)
         @NotBlank(message = "Место отправления не может быть пустым или null")
         @ValidCity
         String departureCity,
 
-        @Schema(description = "Место прибытия", example = "Санкт-Петербург", requiredMode = Schema.RequiredMode.REQUIRED)
+        @Schema(description = "Место прибытия", example = "Санкт-Петербург",
+                requiredMode = Schema.RequiredMode.REQUIRED)
         @NotBlank(message = "Место прибытия не может быть пустым или null")
         @ValidCity
         String arrivalCity,
@@ -42,12 +45,17 @@ public record RideRequest(
         @NotNull(message = "Количество мест не может быть null")
         Integer totalSeats,
 
+        @Schema(description = "Статус поездки", example = "FULL",
+                requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+        RideStatus status,
+
         @Schema(description = "Свободное количество мест на момент просмотра объявления", example = "2",
                 requiredMode = Schema.RequiredMode.REQUIRED)
         @NotNull(message = "Количество свободных мест не может быть null")
         Integer freeSeats,
 
-        @Schema(description = "Цена поездки", example = "1000", requiredMode = Schema.RequiredMode.REQUIRED)
+        @Schema(description = "Цена поездки", example = "1000",
+                requiredMode = Schema.RequiredMode.REQUIRED)
         @NotNull(message = "цена не может быть null")
         Integer price
 ) {
