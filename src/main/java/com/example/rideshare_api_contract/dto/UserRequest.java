@@ -20,15 +20,14 @@ public record UserRequest(
         @NotBlank(message = "Фамилия пользователя не может быть пустым или null")
         @Size(max = 100, message = "Фамилия не может быть длиннее 100 символов")
         String lastName,
-
-        @Schema(description = "дата рождения пользователя", example = "2005-01-14",
-                requiredMode = Schema.RequiredMode.REQUIRED)
-        LocalDate birthDate,
-
         @Schema(description = "email пользователя", example = "kirillEmpl@gmial.com",
                 requiredMode = Schema.RequiredMode.NOT_REQUIRED)
         @NotBlank(message = "Фамилия пользователя не может быть пустым или null")
         @Size(max = 150, message = "email не может быть длиннее 150 символов")
-        String email
+        String email,
+
+        @Schema(description = "дата рождения пользователя", example = "2005-01-14",
+                requiredMode = Schema.RequiredMode.REQUIRED)
+        LocalDate birthDate
 ) {
 }

@@ -32,14 +32,14 @@ public record UpdateRideRequest(
         @NotNull(message = "Количество мест не может быть null")
         Integer totalSeats,
 
-        @Schema(description = "Статус поездки", example = "FULL",
-                requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-        RideStatus status,
-
         @Schema(description = "Свободное количество мест на момент просмотра объявления", example = "2",
                 requiredMode = Schema.RequiredMode.REQUIRED)
         @NotNull(message = "Количество свободных мест не может быть null")
         Integer freeSeats,
+
+        @Schema(description = "Статус поездки", example = "FULL",
+                requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+        RideStatus status,
 
         @Schema(description = "Цена поездки", example = "1000", requiredMode = Schema.RequiredMode.REQUIRED)
         @NotNull(message = "цена не может быть null")
